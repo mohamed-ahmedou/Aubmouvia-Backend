@@ -116,9 +116,9 @@ class AccountDetailView(APIView):
         account = get_object_or_404(User, pk=pk)
         if account.pk == request.user.pk:
             return Response({'detail': 'Tu ne peux pas supprimer ton propre compte.'}, status=400)
-        if account.is_superuser and superuser_count() <= 1:
+        if account.is_superuser:
             return Response(
-                {'detail': 'Il doit rester au moins un administrateur.'},
+                {'detail': 'Un administrateur ne peut pas supprimer un autre administrateur.'},
                 status=400,
             )
         account.delete()

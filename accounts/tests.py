@@ -95,6 +95,13 @@ class AccountRoleTests(TestCase):
         sara = User.objects.get(username='sara')
         self.assertTrue(sara.is_staff)
 
+        blocked = self.client.delete(
+            f'/api/auth/accounts/{sara.pk}/',
+            HTTP_AUTHORIZATION=f'Bearer {self.token("med")}',
+        )
+        self.assertEqual(blocked.status_code, 400)
+        self.assertTrue(User.objects.filter(pk=sara.pk).exists())
+
         demoted = self.client.patch(
             f'/api/auth/accounts/{sara.pk}/',
             {

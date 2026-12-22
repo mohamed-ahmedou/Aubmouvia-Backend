@@ -26,9 +26,11 @@ SECRET_KEY = 'django-insecure-l_#jm90a&49o8@^s=&m8skmwq1jk*3uuv@&l)m)fc_^0@mc3p%
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['*']
 
-
+CSRF_TRUSTED_ORIGINS = [
+    "http://192.168.11.15:8098",
+]
 # Application definition
 
 INSTALLED_APPS = [
@@ -134,6 +136,7 @@ MAILERS = {
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
     'http://127.0.0.1:5173',
+    'http://192.168.11.15:8095'
 ]
 
 REST_FRAMEWORK = {

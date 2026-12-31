@@ -136,7 +136,8 @@ MAILERS = {
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
     'http://127.0.0.1:5173',
-    'http://192.168.11.15:8095'
+    'http://192.168.11.15:8095',
+    '10.99.1.2:5173',
 ]
 
 REST_FRAMEWORK = {
@@ -153,3 +154,15 @@ SIMPLE_JWT = {
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
     'ROTATE_REFRESH_TOKENS': True,
 }
+
+CORS_ORIGIN_WHITELIST = [
+      'http://localhost:5173',
+    'http://127.0.0.1:5173',
+    'http://192.168.11.15:8095',
+    '10.99.1.2:5173',
+]
+
+
+
+CORS_ALLOW_ALL_ORIGINS = True  # Temporairement pour debug
+CORS_ALLOW_CREDENTIALS = True
